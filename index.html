@@ -145,6 +145,14 @@ html.storybook-active{height:100%;min-height:100%;overflow:hidden;overscroll-beh
 #storybook-gate.opening>.mu-lang{opacity:0;pointer-events:none;transition:opacity .3s ease}
 @media(max-width:480px){#storybook-gate>.mu-lang{top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));gap:2px;padding:3px}#storybook-gate>.mu-lang button{min-width:48px;padding-inline:8px}#storybook-gate>.mu-lang .mu-flag{font-size:18px}}
 @media(prefers-reduced-motion:reduce){#storybook-gate>.mu-lang,#storybook-gate>.mu-lang button{transition:none}}
+
+/* Countdown sits on the light paper section in every theme. Use its own text colour, not the hero's foreground. */
+.guest-page .invite-shell .wedding-countdown{color:var(--paperInk);border-color:color-mix(in srgb,var(--paperInk) 26%,transparent)}
+.guest-page .invite-shell .wedding-countdown .countdown-title,.guest-page .invite-shell .wedding-countdown .countdown-unit strong,.guest-page .invite-shell .wedding-countdown .countdown-unit small,.guest-page .invite-shell .wedding-countdown .countdown-finished{color:var(--paperInk);opacity:1}
+.guest-page .invite-shell .wedding-countdown .countdown-unit{border-color:color-mix(in srgb,var(--paperInk) 24%,transparent);background:color-mix(in srgb,var(--paper) 96%,var(--paperInk))}
+.guest-page .invite-shell .wedding-countdown .countdown-title{font-size:13px;font-weight:700}
+.guest-page .invite-shell .wedding-countdown .countdown-unit small{font-size:11px;font-weight:700}
+@media(max-width:400px){.guest-page .invite-shell .wedding-countdown .countdown-unit small{font-size:10px;letter-spacing:0}}
 </style><script src="config.js"></script></head><body class="guest-page" data-theme="smoke"><script>
 (()=>{const pool=['royal','fairy','champagne','ice','midnight','smoke','mist','amber','sunshine'],key='mu-theme-rotation-v7';let storage=null,cache=null;
 for(const name of ['localStorage','sessionStorage']){try{const store=window[name];store.setItem(key+'-probe','1');store.removeItem(key+'-probe');storage=store;break}catch{}}
